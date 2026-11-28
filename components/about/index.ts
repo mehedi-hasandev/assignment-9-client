@@ -1,0 +1,6 @@
+export { AboutCta } from "@/components/about/about-cta"
+export { AboutHero } from "@/components/about/about-hero"
+export { Faq } from "@/components/about/faq"
+export { Mission } from "@/components/about/mission"
+export { Principles } from "@/components/about/principles"
+export { Workflow } from "@/components/about/workflow"
