@@ -10,7 +10,7 @@ type HeroSearchProps = {
   className?: string
 }
 
-const SEARCH_PLACEHOLDER = "Search by subject, class level, or keyword..."
+const SEARCH_PLACEHOLDER = "Try Mathematics, HSC, or an area..."
 
 export function HeroSearch({ className }: HeroSearchProps) {
   const router = useRouter()
@@ -30,12 +30,12 @@ export function HeroSearch({ className }: HeroSearchProps) {
       aria-label="Search tuitions"
       onSubmit={handleSubmit}
       className={cn(
-        "flex w-full flex-col gap-3 rounded-2xl border border-border/70 bg-card p-3 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.45)] sm:flex-row sm:items-center sm:gap-2",
+        "flex w-full flex-col gap-3 rounded-2xl border border-border/70 bg-card p-3 shadow-[0_20px_50px_-30px_rgba(32,26,53,0.25)] sm:flex-row sm:items-center sm:gap-2",
         className
       )}
     >
       <div className="flex min-w-0 flex-1 items-center gap-3 px-2 sm:px-3">
-        <Search className="size-5 shrink-0 text-teal-600" aria-hidden />
+        <Search className="size-5 shrink-0 text-primary" aria-hidden />
         <label htmlFor="hero-search-input" className="sr-only">
           Search tuitions
         </label>
@@ -52,9 +52,9 @@ export function HeroSearch({ className }: HeroSearchProps) {
       <Button
         type="submit"
         size="lg"
-        className="h-12 w-full gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-500 px-6 text-sm font-semibold text-white shadow-lg shadow-teal-600/25 transition-all hover:from-blue-700 hover:via-teal-700 hover:to-emerald-600 sm:w-auto"
+        className="h-12 w-full gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 sm:w-auto"
       >
-        Search Tuitions
+        Find a Tuition
         <ArrowRight aria-hidden />
       </Button>
     </form>

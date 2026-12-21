@@ -31,7 +31,7 @@ function LiveStatusPill({ className }: { className?: string }) {
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
         <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
       </span>
-      New requests live
+      Open to new students
     </span>
   )
 }
@@ -41,27 +41,27 @@ export function MentorCard({ className }: MentorCardProps) {
     <div className={cn("relative w-full max-w-md", className)}>
       <div
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 size-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-blue-500/20 via-teal-500/15 to-emerald-500/20 blur-3xl"
+        className="pointer-events-none absolute -right-20 -bottom-16 size-72 rounded-[48%] bg-primary/10 blur-2xl"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 size-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-500/15"
+        className="pointer-events-none absolute top-8 right-8 size-24 rotate-12 rounded-3xl border border-primary/15"
       />
 
-      <article className="relative overflow-hidden rounded-3xl border border-border/60 bg-card p-6 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.35)]">
+      <article className="relative overflow-hidden rounded-[28px] border border-border/70 bg-card p-6 shadow-[0_24px_55px_-35px_rgba(32,26,53,0.42)]">
         <header className="flex items-center gap-4">
           <span
             aria-hidden
-            className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 via-teal-600 to-emerald-500 text-white shadow-lg shadow-teal-600/30"
+            className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/20"
           >
             <GraduationCap className="size-6" />
           </span>
           <div className="min-w-0">
             <p className="truncate text-base font-bold text-foreground">
-              Top Rated Mentor
+              Tutor profile preview
             </p>
-            <p className="truncate text-sm font-medium text-teal-600">
-              Verified BUET Graduate
+            <p className="truncate text-sm font-medium text-primary">
+              Mathematics &amp; Physics
             </p>
           </div>
         </header>
@@ -78,7 +78,7 @@ export function MentorCard({ className }: MentorCardProps) {
               <dd
                 className={cn(
                   "truncate text-right text-sm font-semibold",
-                  detail.highlighted ? "text-teal-600" : "text-foreground"
+                  detail.highlighted ? "text-primary" : "text-foreground"
                 )}
               >
                 {detail.value}

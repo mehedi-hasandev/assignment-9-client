@@ -25,7 +25,7 @@ const NAV_ITEMS: { label: string; href: string }[] = [
   { label: "Home", href: "/" },
   { label: "Browse Tuitions", href: "/tuitions" },
   { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/#how-it-works" },
+  { label: "About", href: "/about" },
 ]
 
 const ROLE_BADGE_STYLES: Record<UserRole, string> = {
@@ -101,19 +101,17 @@ function UserAvatar({ user }: { user: AuthUser }) {
 }
 
 function ThemeToggleButton() {
-  const { setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
+  const isDark = resolvedTheme === "dark"
 
   return (
     <button
       type="button"
-      aria-label="Toggle theme"
-      onClick={() => {
-        const isDark = document.documentElement.classList.contains("dark")
-        setTheme(isDark ? "light" : "dark")
-      }}
-      className="inline-flex size-9 items-center justify-center rounded-lg text-foreground/70 transition-colors hover:bg-muted hover:text-foreground"
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      title={isDark ? "Light theme" : "Dark theme"}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="inline-flex size-9 items-center justify-center rounded-lg text-foreground/70 transition-all duration-200 hover:bg-muted hover:text-foreground"
     >
-      {/* CSS-only swap keeps server and client markup identical. */}
       <Moon className="size-4 dark:hidden" />
       <Sun className="hidden size-4 dark:block" />
     </button>
@@ -125,14 +123,14 @@ function navLinkClass(active: boolean, mobile: boolean) {
     "text-sm font-medium transition-colors",
     mobile ? "rounded-lg px-3 py-2.5" : "rounded-full px-4 py-2",
     active
-      ? "bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
+      ? "bg-accent text-accent-foreground"
       : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
   )
 }
 
 function UserMenu({ user }: { user: AuthUser }) {
   const { signOut } = useAuth()
-  const dashboardHref = `/dashboard/${user.role}`
+  const dashboardHref = "/dashboard"
 
   return (
     <Menu.Root>
@@ -166,7 +164,7 @@ function UserMenu({ user }: { user: AuthUser }) {
               Dashboard
             </Menu.LinkItem>
             <Menu.LinkItem
-              render={<Link href="/dashboard/profile" />}
+              render={<Link href="/dashboard#profile" />}
               closeOnClick
               className={MENU_ITEM_CLASS}
             >
@@ -199,8 +197,6 @@ export function Navbar() {
     getServerHashSnapshot
   )
 
-  // Once the browser changes the hash itself (back/forward, in-page
-  // anchors) the URL wins over the value captured from a nav click.
   React.useEffect(() => {
     function handleHashChange() {
       setHashOverride(null)
@@ -244,7 +240,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-card/95 text-foreground shadow-[0_8px_30px_-28px_rgba(32,26,53,0.45)] backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
@@ -257,11 +253,11 @@ export function Navbar() {
             width={121}
             height={109}
             priority
-            className="h-9 w-auto"
+            className="brand-logo-mark h-9 w-auto"
           />
           <span className="text-lg font-bold tracking-tight sm:text-xl">
             <span className="text-foreground">Mentor</span>
-            <span className="text-blue-600 dark:text-blue-400">Lagbe</span>
+            <span className="text-primary">Lagbe</span>
           </span>
         </Link>
 
@@ -282,14 +278,16 @@ export function Navbar() {
             <>
               <Button
                 variant="outline"
+                nativeButton={false}
                 render={<Link href="/sign-in" />}
                 className="h-9 px-4"
               >
                 Sign In
               </Button>
               <Button
+                nativeButton={false}
                 render={<Link href="/sign-up" />}
-                className="h-9 bg-blue-600 px-4 text-white hover:bg-blue-700"
+                className="h-9 bg-primary px-4 text-primary-foreground hover:bg-primary/90"
               >
                 Sign Up
               </Button>
@@ -343,7 +341,7 @@ export function Navbar() {
                 </div>
                 <div className="flex flex-col gap-1">
                   <Link
-                    href={`/dashboard/${user.role}`}
+                    href="/dashboard"
                     onClick={() => setMobileOpen(false)}
                     className={MENU_ITEM_CLASS}
                   >
@@ -351,7 +349,7 @@ export function Navbar() {
                     Dashboard
                   </Link>
                   <Link
-                    href="/dashboard/profile"
+                    href="/dashboard#profile"
                     onClick={() => setMobileOpen(false)}
                     className={MENU_ITEM_CLASS}
                   >
@@ -361,7 +359,7 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={() => {
-                      signOut()
+                      void signOut()
                       setMobileOpen(false)
                     }}
                     className={DESTRUCTIVE_MENU_ITEM_CLASS}
@@ -375,14 +373,16 @@ export function Navbar() {
               <div className="flex flex-col gap-2">
                 <Button
                   variant="outline"
+                  nativeButton={false}
                   render={<Link href="/sign-in" />}
                   className="h-9 w-full"
                 >
                   Sign In
                 </Button>
                 <Button
+                  nativeButton={false}
                   render={<Link href="/sign-up" />}
-                  className="h-9 w-full bg-blue-600 text-white hover:bg-blue-700"
+                  className="h-9 w-full bg-primary text-primary-foreground hover:bg-primary/90"
                 >
                   Sign Up
                 </Button>
@@ -402,7 +402,6 @@ function isNavActive(href: string, pathname: string, hash: string) {
 
   if (pathname !== base) return false
   if (anchor !== null) return hash === anchor
-  // Home is only active on "/" with no section hash.
   if (base === "/") return hash === ""
   return true
 }

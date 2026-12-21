@@ -17,11 +17,11 @@ const QUICK_LINKS: FooterLink[] = [
   { label: "Home", href: "/" },
   { label: "Browse Tuitions", href: "/tuitions" },
   { label: "Pricing", href: "/pricing" },
-  { label: "How It Works", href: "/#how-it-works" },
+  { label: "About", href: "/about" },
 ]
 
 const BOTTOM_LINKS: FooterLink[] = [
-  { label: "About", href: "/#how-it-works" },
+  { label: "About", href: "/about" },
   { label: "Pricing", href: "/pricing" },
   { label: "Tuitions", href: "/tuitions" },
 ]
@@ -32,16 +32,15 @@ const CONTACT_ITEMS = [
     href: "mailto:mentorlagbe@gmail.com",
     Icon: Mail,
   },
-  { label: "+880-1700-000000", href: "tel:+8801700000000", Icon: Phone },
+  { label: "+880-1749073971", href: "tel:+8801749073971", Icon: Phone },
   { label: "Dhaka, Bangladesh", href: null, Icon: MapPin },
 ] as const
 
 const HEADING_CLASS =
   "text-xs font-semibold tracking-wider text-white uppercase"
 
-const LINK_HOVER_CLASS = "text-slate-400 transition-colors hover:text-teal-400"
-
-/* ---------- Social icons (lucide has no brand glyphs) ---------- */
+const LINK_HOVER_CLASS =
+  "text-slate-400 transition-colors hover:text-primary-foreground"
 
 function FacebookIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -109,20 +108,20 @@ function BrandColumn() {
             alt="MentorLagbe logo"
             width={121}
             height={109}
-            className="h-8 w-auto"
+            className="brand-logo-mark h-8 w-auto"
           />
         </span>
         <span className="text-xl font-bold tracking-tight">
           <span className="text-white">Mentor</span>
-          <span className="bg-gradient-to-r from-blue-400 via-teal-400 to-emerald-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-primary-foreground via-accent to-primary-foreground bg-clip-text text-transparent">
             Lagbe
           </span>
         </span>
       </Link>
 
       <p className="mt-5 text-sm leading-relaxed text-slate-400">
-        Find your perfect tutor or share your expertise with students across
-        Bangladesh
+        A clearer path between students seeking support and tutors ready to
+        teach across Bangladesh.
       </p>
     </div>
   )
@@ -132,14 +131,14 @@ export function Footer({ className }: FooterProps) {
   const year = new Date().getFullYear()
 
   return (
-    <footer className={cn("border-t border-white/10 bg-[#0B1221]", className)}>
+    <footer className={cn("border-t border-white/10 bg-[#19122f]", className)}>
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {/* ---------- Column 1: brand ---------- */}
-          <BrandColumn />
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <BrandColumn />
+          </div>
 
-          {/* ---------- Column 2: quick links ---------- */}
-          <nav aria-label="Quick links">
+          <nav aria-label="Quick links" className="lg:col-span-2">
             <h2 className={HEADING_CLASS}>Quick Links</h2>
             <ul className="mt-5 flex flex-col gap-3">
               {QUICK_LINKS.map((link) => (
@@ -158,8 +157,7 @@ export function Footer({ className }: FooterProps) {
             </ul>
           </nav>
 
-          {/* ---------- Column 3: contact ---------- */}
-          <div>
+          <div className="lg:col-span-3">
             <h2 className={HEADING_CLASS}>Contact Info</h2>
             <ul className="mt-5 flex flex-col gap-4">
               {CONTACT_ITEMS.map((item) => {
@@ -167,7 +165,7 @@ export function Footer({ className }: FooterProps) {
                   <>
                     <item.Icon
                       aria-hidden
-                      className="size-4 shrink-0 text-teal-400"
+                      className="size-4 shrink-0 text-primary-foreground"
                     />
                     <span className="text-sm break-all text-slate-400">
                       {item.label}
@@ -181,7 +179,7 @@ export function Footer({ className }: FooterProps) {
                       <Link
                         href={item.href}
                         className={cn(
-                          "flex items-start gap-3 transition-colors hover:text-teal-300",
+                          "flex items-start gap-3 transition-colors hover:text-primary-foreground",
                           LINK_HOVER_CLASS
                         )}
                       >
@@ -196,8 +194,7 @@ export function Footer({ className }: FooterProps) {
             </ul>
           </div>
 
-          {/* ---------- Column 4: social ---------- */}
-          <div>
+          <div className="lg:col-span-2">
             <h2 className={HEADING_CLASS}>Connect With Us</h2>
             <p className="mt-5 text-sm leading-relaxed text-slate-400">
               Follow our social channels for study tips, tutor highlights, and
@@ -212,7 +209,7 @@ export function Footer({ className }: FooterProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="flex size-10 items-center justify-center rounded-lg bg-white/5 text-slate-300 transition-colors hover:bg-primary/20 hover:text-primary"
+                    className="flex size-10 items-center justify-center rounded-lg bg-white/5 text-slate-300 transition-colors hover:bg-primary/20 hover:text-primary-foreground"
                   >
                     <Icon className="size-4" />
                   </a>
@@ -222,7 +219,6 @@ export function Footer({ className }: FooterProps) {
           </div>
         </div>
 
-        {/* ---------- Bottom bar ---------- */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>© {year} MentorLagbe. All rights reserved.</p>
 
@@ -232,7 +228,7 @@ export function Footer({ className }: FooterProps) {
                 <Link
                   href={link.href}
                   className={cn(
-                    "transition-colors hover:text-teal-400",
+                    "transition-colors hover:text-primary-foreground",
                     LINK_HOVER_CLASS
                   )}
                 >

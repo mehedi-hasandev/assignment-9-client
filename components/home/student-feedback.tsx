@@ -16,27 +16,27 @@ type Testimonial = {
 const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "“MentorLagbe helped me find a BUET mathematics mentor within two days. The direct scheduling and verified tutor badges made the entire process safe and effortless.”",
+      "“It was easier to compare tuition details in one place. I found a tutor whose subject experience and schedule suited the way I study.”",
     name: "Tanvir Ahmed",
     role: "HSC Candidate, Dhaka College",
     initials: "TA",
-    avatarClassName: "from-blue-600 to-teal-500",
+    avatarClassName: "from-primary to-primary/80",
   },
   {
     quote:
-      "“I needed focused writing and speaking practice for IELTS. My mentor provided structured feedback, and I managed to increase my overall band from 6.5 to 8.0!”",
+      "“The application let me explain what I needed before we spoke. We agreed on a routine that keeps my IELTS preparation focused.”",
     name: "Nusrat Jahan",
     role: "IELTS Student, Score 8.0",
     initials: "NJ",
-    avatarClassName: "from-teal-500 to-emerald-500",
+    avatarClassName: "from-primary to-primary/80",
   },
   {
     quote:
-      "“As a programming mentor, MentorLagbe Pro gave my tuition posts premium visibility. Managing applicant requests from the dashboard is extremely smooth.”",
+      "“Posting my programming tuition and reviewing student applications from one dashboard makes it much easier to stay organized.”",
     name: "Rakin Hasan",
     role: "Computer Science Undergrad",
     initials: "RH",
-    avatarClassName: "from-blue-600 via-teal-500 to-emerald-500",
+    avatarClassName: "from-primary to-primary/80",
   },
 ]
 
@@ -63,28 +63,28 @@ export function StudentFeedback({ className }: StudentFeedbackProps) {
     <section
       id="student-feedback"
       className={cn(
-        "relative scroll-mt-20 overflow-hidden border-t border-border/60 bg-gradient-to-b from-blue-50/60 via-slate-50/70 to-teal-50/50",
+        "relative scroll-mt-20 overflow-hidden border-t border-border/60 bg-gradient-to-b from-secondary/45 via-background to-accent/35",
         className
       )}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-32 left-1/4 size-[420px] rounded-full bg-gradient-to-br from-blue-500/10 via-teal-500/10 to-emerald-500/10 blur-3xl" />
-        <div className="absolute -right-24 bottom-0 size-[320px] rounded-full bg-gradient-to-tr from-emerald-500/10 to-blue-500/10 blur-3xl" />
+        <div className="absolute -top-32 left-1/4 size-[420px] rounded-full bg-gradient-to-br from-primary/10 via-accent/60 to-secondary/50 blur-3xl" />
+        <div className="absolute -right-24 bottom-0 size-[320px] rounded-full bg-gradient-to-tr from-secondary/70 to-primary/10 blur-3xl" />
       </div>
 
       <div className="relative mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <span className="inline-flex items-center rounded-full border border-blue-500/20 bg-gradient-to-r from-blue-500/10 to-teal-500/10 px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-blue-700 uppercase sm:text-xs dark:border-blue-400/25 dark:from-blue-400/10 dark:to-emerald-400/10 dark:text-blue-300">
-            Student Feedback
+          <span className="inline-flex items-center rounded-full border border-primary/20 bg-accent px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-accent-foreground uppercase sm:text-xs">
+            Learning stories
           </span>
 
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Trusted by Thousands Across Bangladesh
+          <h2 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Better matches make room to grow
           </h2>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Read real stories from students and mentors accelerating their
-            learning on MentorLagbe.
+            A few examples of how students and tutors use MentorLagbe to make
+            tuition planning more considered.
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export function StudentFeedback({ className }: StudentFeedbackProps) {
             ({ quote, name, role, initials, avatarClassName }) => (
               <figure
                 key={name}
-                className="flex h-full flex-col rounded-2xl border border-border/70 bg-card p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-500/30 hover:shadow-[0_24px_50px_-32px_rgba(13,148,136,0.4)] sm:p-7"
+                className="flex h-full flex-col rounded-2xl border border-border/70 bg-card p-6 shadow-[0_18px_45px_-32px_rgba(32,26,53,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_24px_50px_-32px_rgba(120,56,197,0.2)] sm:p-7"
               >
                 <StarRating />
 

@@ -13,21 +13,20 @@ type PlanFeature = {
 }
 
 const STARTER_FEATURES: PlanFeature[] = [
-  { label: "Up to 2 tuition posts (Tutor)" },
-  { label: "Up to 5 tuition bookmarks (Student)" },
-  { label: "Direct tuition applications" },
-  { label: "Basic profile & search filters" },
+  { label: "Up to 2 tuition posts for tutors" },
+  { label: "Save up to 5 tuition listings as a student" },
+  { label: "Apply directly to tuition posts" },
+  { label: "Profile tools and search filters" },
 ]
 
 const PRO_FEATURES: PlanFeature[] = [
-  { label: "Unlimited tuition posts & bookmarks", highlight: true },
-  { label: "Golden PRO verification badge" },
-  { label: "Priority listing in search & category filters" },
-  { label: "Priority applicant notifications & reviews" },
+  { label: "Unlimited tuition posts and saved listings", highlight: true },
+  { label: "Pro profile badge" },
+  { label: "Priority placement in tuition search" },
+  { label: "Priority application notifications" },
 ]
 
-const SECTION_GRADIENT =
-  "bg-gradient-to-r from-blue-600 via-teal-500 to-emerald-500"
+const SECTION_GRADIENT = "bg-primary"
 
 function FeatureList({ features }: { features: PlanFeature[] }) {
   return (
@@ -44,7 +43,7 @@ function FeatureList({ features }: { features: PlanFeature[] }) {
         >
           <span
             aria-hidden
-            className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400"
+            className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-primary"
           >
             <Check className="size-3.5" strokeWidth={3} />
           </span>
@@ -87,7 +86,7 @@ function StarterCard() {
       </header>
 
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
-        Perfect for students and tutors looking to test the platform.
+        A practical starting point for students and tutors exploring a match.
       </p>
 
       <div className="mt-6 flex items-baseline gap-1.5">
@@ -105,6 +104,7 @@ function StarterCard() {
         <div className="border-t border-border/70 pt-6">
           <Button
             variant="outline"
+            nativeButton={false}
             render={<Link href="/sign-up" />}
             className="h-12 w-full rounded-xl border-border/80 text-sm font-semibold"
           >
@@ -118,10 +118,10 @@ function StarterCard() {
 
 function ProCard() {
   return (
-    <article className="relative flex h-full flex-col rounded-3xl border-2 border-teal-500/70 bg-card p-6 shadow-[0_30px_70px_-35px_rgba(16,185,129,0.55)] sm:p-8">
+    <article className="relative flex h-full flex-col rounded-3xl border-2 border-primary/70 bg-card p-6 shadow-[0_30px_70px_-35px_rgba(120,56,197,0.22)] sm:p-8">
       <span
         className={cn(
-          "absolute -top-4 right-5 z-10 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold tracking-wide text-white shadow-lg shadow-teal-600/30",
+          "absolute -top-4 right-5 z-10 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold tracking-wide text-primary-foreground shadow-lg shadow-primary/20",
           SECTION_GRADIENT
         )}
       >
@@ -139,7 +139,7 @@ function ProCard() {
       </header>
 
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
-        Unlimited reach, verified credential badges, and priority matching.
+        Choose Pro for a larger tuition footprint and added matching tools.
       </p>
 
       <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-2">
@@ -176,9 +176,10 @@ function ProCard() {
       <footer className="mt-auto pt-8">
         <div className="border-t border-border/70 pt-6">
           <Button
+            nativeButton={false}
             render={<Link href="/pricing" />}
             className={cn(
-              "h-12 w-full gap-2 rounded-xl text-sm font-semibold text-white shadow-lg shadow-teal-600/25 transition-all hover:opacity-90 hover:shadow-xl",
+              "h-12 w-full gap-2 rounded-xl text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:opacity-90 hover:shadow-xl",
               SECTION_GRADIENT
             )}
           >
@@ -195,22 +196,22 @@ export function Pricing({ className }: PricingProps) {
   return (
     <section className={cn("relative overflow-hidden", className)}>
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-32 left-1/2 h-[420px] w-[620px] max-w-full -translate-x-1/2 rounded-full bg-gradient-to-br from-blue-500/15 via-teal-500/10 to-emerald-500/15 blur-3xl" />
+        <div className="absolute -top-32 left-1/2 h-[420px] w-[620px] max-w-full -translate-x-1/2 rounded-full bg-gradient-to-br from-primary/10 via-secondary/70 to-accent/50 blur-3xl" />
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-          <span className="inline-flex items-center rounded-full border border-teal-500/25 bg-teal-500/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-teal-700 uppercase dark:border-teal-400/30 dark:bg-teal-400/10 dark:text-teal-300">
-            Pricing
+          <span className="inline-flex items-center rounded-full border border-primary/20 bg-accent px-4 py-1.5 text-xs font-semibold tracking-widest text-accent-foreground uppercase">
+            Plans
           </span>
 
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            Choose Your Plan
+          <h2 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Pick a plan that fits
           </h2>
 
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Simple, transparent plans designed for committed students and
-            ambitious academic tutors.
+            Keep the essentials on Free, or unlock more room to post and save
+            tuition opportunities with Pro.
           </p>
         </div>
 

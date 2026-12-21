@@ -15,27 +15,27 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How does MentorLagbe verify tutors?",
     answer:
-      "All tutors who submit tuition postings undergo an administrative verification process where credentials, university affiliations, and subject backgrounds are reviewed before tutors are approved for public visibility.",
+      "Tuition posts are reviewed by an administrator before approved listings appear in the public marketplace.",
   },
   {
     question: "Is MentorLagbe free to use?",
     answer:
-      "Creating an account, browsing tuitions, and applying as a student is completely free. Tutors can post their first tuitions for free and upgrade to PRO for unlimited reach.",
+      "Students can browse and apply for free. Free tutors can create up to two tuition posts, while Pro tutors can post without that limit.",
   },
   {
     question: "Can I choose between online and in-person tuitions?",
     answer:
-      "Yes. Every tuition post displays the available mode, and you can filter results by online, in-person, or hybrid depending on your preference and location.",
+      "Yes. Use the mode filter to find online or in-person tuition opportunities that suit your location and routine.",
   },
   {
     question: "How do student reviews work?",
     answer:
-      "After a tuition batch is completed, students can leave a rating and written review. Reviews are published on the tutor's profile to help other families make informed decisions.",
+      "Student reviews are not currently available on tutor profiles. For now, compare the details in each tuition post and contact the tutor through the application process.",
   },
   {
     question: "How does the Pro subscription billing work?",
     answer:
-      "PRO is billed monthly and can be cancelled anytime. Your benefits remain active until the end of the current billing cycle, with no hidden charges.",
+      "Pro is a monthly subscription: $15 for tutors and $10 for students. Review the plan details before starting checkout.",
   },
 ]
 
@@ -43,7 +43,7 @@ export function Faq({ className }: FaqProps) {
   return (
     <section
       className={cn(
-        "relative bg-gradient-to-b from-background via-slate-50/60 to-background py-16 sm:py-20",
+        "relative bg-gradient-to-b from-background via-secondary/35 to-background py-16 sm:py-20",
         className
       )}
     >
@@ -51,13 +51,13 @@ export function Faq({ className }: FaqProps) {
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
           <SectionBadge>Got Questions?</SectionBadge>
 
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Frequently Asked Questions
+          <h2 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Questions, answered
           </h2>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Find answers to common questions about finding tutors, posting
-            tuitions, and managing subscriptions.
+            A quick guide to browsing tuition listings, applying, and managing
+            your account.
           </p>
         </div>
 
@@ -66,13 +66,13 @@ export function Faq({ className }: FaqProps) {
             <details
               key={question}
               open={index === 0}
-              className="group rounded-xl border border-border/70 bg-card px-5 py-4 shadow-[0_18px_45px_-42px_rgba(15,23,42,0.4)] transition-colors open:border-teal-500/30 sm:px-6"
+              className="group rounded-xl border border-border/70 bg-card px-5 py-4 shadow-[0_18px_45px_-42px_rgba(32,26,53,0.2)] transition-colors open:border-primary/30 sm:px-6"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-foreground outline-none [&::-webkit-details-marker]:hidden">
                 {question}
                 <ChevronDown
                   aria-hidden
-                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180 group-open:text-teal-600 dark:group-open:text-teal-400"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180 group-open:text-primary"
                 />
               </summary>
 
