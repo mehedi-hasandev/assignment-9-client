@@ -1,5 +1,6 @@
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 import { betterAuth } from "better-auth"
+import { jwt } from "better-auth/plugins"
 import { MongoClient } from "mongodb"
 
 const MONGODB_URI = process.env.MONGODB_URI
@@ -18,7 +19,7 @@ if (process.env.NODE_ENV !== "production") {
   globalForMongo.mongoClient = client
 }
 
-const db = client.db(process.env.MONGODB_DB_NAME ?? "mentordb")
+export const db = client.db(process.env.MONGODB_DB_NAME ?? "mentordb")
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
@@ -26,18 +27,50 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID ?? "",
+      clientSecret:
+        process.env.GOOGLE_CLIENT_SECRET ??
+        process.env.GOOGLE_CLIENT_SECRE ??
+        "",
+    },
+  },
   user: {
     additionalFields: {
-      // Persisted on the `user` document in MongoDB (users collection).
+      // Persisted on the Better Auth user document in MongoDB.
       role: {
         type: "string",
         required: false,
         defaultValue: "student",
         input: true,
       },
+      phoneNumber: {
+        type: "string",
+        required: false,
+        input: true,
+      },
+      bio: {
+        type: "string",
+        required: false,
+        input: true,
+      },
+      plan: {
+        type: "string",
+        required: false,
+        defaultValue: "free",
+        input: false,
+      },
     },
   },
   database: mongodbAdapter(db, {
     client,
   }),
+  plugins: [
+    jwt({
+      jwt: {
+        definePayload: ({ user }) => ({ email: user.email }),
+      },
+    }),
+  ],
 })
